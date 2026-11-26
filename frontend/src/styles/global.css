@@ -70,3 +70,57 @@ body { margin: 0; background: #f6f8fb; color: #1f2937; }
 .analysis-chart { display: flex; align-items: flex-end; gap: 8px; height: 160px; padding: 12px 0; }
 .analysis-bar { flex: 1; border-radius: 4px 4px 0 0; background: var(--brand); min-width: 24px; position: relative; transition: height 0.4s; }
 .analysis-bar span { position: absolute; bottom: -20px; left: 50%; transform: translateX(-50%); font-size: 10px; color: var(--muted); white-space: nowrap; }
+
+/* ===== 地区字段转换核对 / 参考数据使用记录 ===== */
+.region-panel, .ref-panel {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin: 12px 0 16px;
+}
+.region-head { display: flex; justify-content: space-between; gap: 16px; align-items: flex-start; flex-wrap: wrap; }
+.region-title { margin: 0 0 4px; font-size: 16px; }
+.region-desc { margin: 0; color: var(--muted); font-size: 12.5px; max-width: 820px; line-height: 1.6; }
+.region-entry { white-space: nowrap; }
+.region-subtitle { margin: 14px 0 8px; font-size: 14px; display: flex; align-items: center; gap: 10px; }
+.region-layout { display: flex; flex-direction: column; gap: 14px; margin-top: 10px; }
+.region-batch-table tr.row-selected { background: #eef4ff; }
+.batch-no { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; font-weight: 600; }
+.batch-title { color: var(--muted); font-size: 12px; margin-top: 2px; }
+.entity-tag { background: #eef4ff; color: #1d4ed8; border-radius: 4px; padding: 2px 8px; font-size: 12px; white-space: nowrap; }
+.status-tag { background: #f1f5f9; border-radius: 4px; padding: 2px 8px; font-size: 12px; white-space: nowrap; }
+.version-badge { display: inline-block; border-radius: 999px; padding: 2px 10px; font-size: 12px; font-weight: 600; border: 1px solid var(--border); }
+.version-badge.adopted { background: #dcfce7; border-color: #86efac; color: #166534; }
+.version-badge.trial { background: #fef9c3; border-color: #fde047; color: #854d0e; }
+.version-badge.draft { background: #f1f5f9; color: #475569; }
+.muted { color: var(--muted); font-size: 12.5px; }
+.region-notice { background: #ecfdf3; border: 1px solid #86efac; color: #166534; padding: 8px 12px; border-radius: 6px; font-size: 13px; margin: 10px 0 0; }
+.region-hint { background: #f8fafc; border-left: 3px solid var(--brand); padding: 8px 12px; font-size: 12.5px; color: #475569; margin-top: 12px; line-height: 1.7; }
+.batch-detail { border: 1px solid var(--border); border-radius: 10px; padding: 14px; background: #fcfdff; }
+.detail-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.detail-head h4 { margin: 0; font-family: ui-monospace, Menlo, monospace; }
+.detail-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px 18px; margin: 12px 0; }
+.detail-grid dt { font-size: 12px; color: var(--muted); margin-bottom: 2px; }
+.detail-grid dd { margin: 0; font-size: 13.5px; }
+.version-strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin: 10px 0; }
+.version-cell { border: 1px dashed var(--border); border-radius: 8px; padding: 8px 10px; display: flex; flex-direction: column; gap: 6px; background: #fff; }
+.version-label { font-size: 12px; color: var(--muted); }
+.version-warning { background: #fffaeb; border: 1px solid #fedf89; color: #93370d; border-radius: 8px; padding: 9px 12px; font-size: 13px; line-height: 1.7; }
+.version-ok { background: #ecfdf3; border: 1px solid #abefc6; color: #067647; border-radius: 8px; padding: 9px 12px; font-size: 13px; }
+.basis-text { background: #f8fafc; border-radius: 6px; padding: 8px 10px; font-size: 12.5px; color: #334155; line-height: 1.7; }
+.action-bar { display: flex; gap: 10px; align-items: center; margin: 12px 0; flex-wrap: wrap; }
+.btn.confirm { background: #16a34a; border-color: #16a34a; }
+.btn:disabled { opacity: .55; cursor: not-allowed; }
+.recalc-msg { color: #067647; font-size: 13px; }
+.rows-title { margin: 14px 0 6px; font-size: 13.5px; }
+.credential-table .raw-code-cell { font-family: ui-monospace, Menlo, monospace; font-weight: 700; }
+.credential-cell code { font-size: 11px; color: #7c3aed; background: #f5f3ff; padding: 1px 6px; border-radius: 4px; word-break: break-all; }
+.row-basis { font-size: 11px; color: var(--muted); margin-top: 3px; }
+.reason-cell { font-size: 12px; color: #b42318; max-width: 260px; }
+.region-modal { width: min(620px, 100%); }
+.region-modal select, .region-modal textarea { width: 100%; border: 1px solid var(--border); border-radius: 6px; padding: 8px; font: inherit; }
+.ref-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+.refresh-link { margin-left: 8px; font-size: 12px; }
+.testid-alias { display: inline-flex; }
+@media (max-width: 1100px) { .detail-grid, .version-strip { grid-template-columns: 1fr; } }

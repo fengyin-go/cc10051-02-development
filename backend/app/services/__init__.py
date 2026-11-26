@@ -22,6 +22,13 @@ from app.services.dist_receipt import DistReceiptService
 from app.services.model_change import ModelChangeService
 from app.services.stats_overview import StatsOverviewService
 from app.services.ref_data_mgr import RefDataMgrService
+from app.services.dynamic import (
+    CleanseBatchResourceService,
+    ConsumptionRecordService,
+    RefCodeVersionService,
+    RefConsumptionService,
+    RefUsageRecordService,
+)
 
 SERVICES: dict[str, BaseModuleService] = {
     "source_system": SourceSystemService(),
@@ -44,6 +51,13 @@ SERVICES: dict[str, BaseModuleService] = {
     "model_change": ModelChangeService(),
     "stats_overview": StatsOverviewService(),
     "ref_data_mgr": RefDataMgrService(),
+    # 地区转换领域新表的通用资源视图（别名模块 key）
+    "cleanse_batch": CleanseBatchResourceService(),
+    "region_cleanse_batch": CleanseBatchResourceService(),
+    "ref_consumption": RefConsumptionService(),
+    "consumption_record": ConsumptionRecordService(),
+    "ref_usage_record": RefUsageRecordService(),
+    "ref_code_version": RefCodeVersionService(),
 }
 
 

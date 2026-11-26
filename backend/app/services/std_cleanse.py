@@ -22,6 +22,25 @@ class StdCleanseService(BaseModuleService):
     ACTION_RULES = {"启用规则": "已启用", "停用规则": "已停用"}
     NEGATIVE_ACTIONS = ["停用规则"]
 
+    def run_action(self, entry_id: int, action: str) -> tuple[dict[str, Any] | None, str]:
+        """把地区清洗批次的版本试算/执行确认/重算动作分派给地区转换领域服务。
+
+        这些动作名不在清洗规则的 ACTION_RULES 中，因此不会影响既有规则流转。
+        """
+        if any(k in action for k in ("试算", "trial")):
+            from app.services import region_service
+            result = region_service.trial_batch(entry_id, {})
+            return (result.get("batch") if result.get("ok") else None), str(result.get("message"))
+        if any(k in action for k in ("重算", "重新计算", "recalc", "recompute")):
+            from app.services import region_service
+            result = region_service.recalculate_batch(entry_id, {})
+            return (result.get("batch") if result.get("ok") else None), str(result.get("message"))
+        if any(k in action for k in ("执行确认", "确认转换", "confirm")) or action.strip() == "确认":
+            from app.services import region_service
+            result = region_service.confirm_batch(entry_id, {})
+            return (result.get("batch") if result.get("ok") else None), str(result.get("message"))
+        return super().run_action(entry_id, action)
+
     # ---- 业务扩展：标准化清洗与检测派发 ----
 
     def apply_rule(self, entry_id: int, raw_rows: list[dict[str, Any]]) -> dict[str, Any]:

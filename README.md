@@ -81,3 +81,40 @@ npm run dev
 
 领域：数据工程
 子方向：数仓与数据湖
+
+## 地区字段转换核对（客户 / 供应商）
+
+标准化清洗页顶部新增「按地区字段发起转换核对」，参考数据管理页提供
+「码表版本发布 · 消费 / 使用记录」。口径由 **实体 + 来源/目标字段 + 已发布码表版本**
+唯一确定；客户与供应商即使原码相同（如 `nw`），也只走各自实体绑定的映射。
+
+内置场景数据：
+
+- 地区码表 `REF_REGION`：`v1` 已发布（客户 `nw → NW-01`），`v2` 草稿待发布（`nw → NW-02`）。
+- `CC-REGION-CUST-V1`：上一份 v1 已确认批次（两条 `nw` → `NW-01`），可「按原口径重算」。
+- `CC-REGION-CUST-NEW` / `CC-REGION-SUP-NEW`：已受理待转换批次（各两条 `nw`）。
+
+批次一次执行只解析一次版本，保证全批同一版本；未匹配行保留原码并写异常原因；
+每行返回 `credential` 转换凭据与 `basis` 依据；确认后在参考数据管理生成/更新按批次
+唯一的消费记录（版本与批次实际采用版本一致）。试算后若码表换版，详情会同时展示
+「试算版本」与「提交实际使用版本」并给出换版提示。
+
+常用接口（同一能力提供 `/api/cleanse/...`、`/api/std_cleanse/batches/...` 等别名）：
+
+```text
+GET  /api/cleanse/batches                 批次列表（?entity=&status=）
+POST /api/cleanse/batches                 受理批次 {entity, source_field, raw_codes}
+GET  /api/cleanse/batches/{id|batch_no|alias}   按批次查询（原码/结果/凭据/版本）
+POST /api/cleanse/batches/{ref}/trial      版本试算
+POST /api/cleanse/batches/{ref}/confirm    执行确认（服务端重校验并按当前已发布版本统一转换）
+POST /api/cleanse/batches/{ref}/recalculate 按确认时锁定的原口径版本重算
+POST /api/cleanse/trial                    免建批次即席试算
+GET  /api/ref_data_mgr/versions            码表版本
+POST /api/ref_data_mgr/publish-version     发布版本（不传 version 则发布下一草稿，幂等）
+GET  /api/ref_data_mgr/consumptions?batch_id=  消费/使用记录
+GET  /api/ref_data_mgr/mapping?entity=客户&version=v2  查询转换口径
+POST /api/reset                            恢复上述内置场景
+```
+
+前端从「使用记录 → 查看清洗批次」会跳转 `/std_cleanse?batch=<id>`，
+由服务端数据恢复目标字段、两行原码与版本（另用 sessionStorage 兜底）。

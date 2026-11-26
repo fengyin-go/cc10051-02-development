@@ -9,6 +9,7 @@ from datetime import datetime, timezone
 from typing import Any
 
 from app.services.base import BaseModuleService
+from app.services import region_service
 from app.store import store
 
 
@@ -21,6 +22,21 @@ class RefDataMgrService(BaseModuleService):
     STATUS_ORDER = ["草稿", "已发布", "已废弃"]
     ACTION_RULES = {"发布数据集": "已发布", "废弃数据集": "已废弃"}
     NEGATIVE_ACTIONS = []
+
+    def run_action(self, entry_id: int, action: str) -> tuple[dict[str, Any] | None, str]:
+        """通用动作入口：地区码表行的「发布数据集」联动结构化版本 v1→v2。"""
+        entry = store.find(self.MODULE, entry_id)
+        if entry is not None and action == "发布数据集" and (
+            entry.get("结构化数据集") or entry.get("数据集编码") == region_service.DATASET_CODE
+        ):
+            result = region_service.publish_version()
+            if result.get("ok"):
+                entry["status"] = "已发布"
+                entry["生效版本"] = result.get("version", entry.get("生效版本"))
+                entry["pending"] = False
+                return entry, str(result.get("message") or "地区码表已发布新版本")
+            return None, str(result.get("message") or "发布失败")
+        return super().run_action(entry_id, action)
 
     # ---- 业务扩展：码值发布与标准化联动 ----
 
